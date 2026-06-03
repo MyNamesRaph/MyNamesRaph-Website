@@ -39,7 +39,7 @@ import kotlinx.datetime.toLocalDateTime
 @Composable
 @Preview
 fun App() {
-    AppTheme {
+    AppTheme(darkTheme = true) {
         var infoText by remember { mutableStateOf("")}
         var commandText by remember { mutableStateOf("")}
 
