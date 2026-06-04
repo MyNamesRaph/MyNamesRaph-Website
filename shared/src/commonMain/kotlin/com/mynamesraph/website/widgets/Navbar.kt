@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -35,22 +37,36 @@ import androidx.compose.ui.text.TextStyle
 import de.cketti.codepoints.codePointCount
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.tooling.preview.Preview
 import kotlinx.coroutines.delay
 
 @Composable
+@Preview
 fun NavBar(
-    items: List<NavItem>,
+    items: List<NavItem> = listOf(NavItem("Item1"){}, NavItem("Item2"){}),
     vertical: Boolean = false,
     typingDelayInMs: Long = 50L,
-    onAnimationComplete: () -> Unit,
+    onAnimationComplete: () -> Unit = {},
 ) {
+    var vertical = vertical
+
+    val window = LocalWindowInfo.current
+    val height = window.containerDpSize.height
+    val width = window.containerDpSize.width
+
+    if (height > width) vertical = true
+
     if (!vertical) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
             RenderButtons(items,onAnimationComplete, vertical, typingDelayInMs)
         }
     }
     else {
-        RenderButtons(items,onAnimationComplete, vertical, typingDelayInMs)
+        Column(Modifier.fillMaxSize().safeContentPadding()) {
+            RenderButtons(items,onAnimationComplete, vertical, typingDelayInMs)
+        }
     }
 }
 

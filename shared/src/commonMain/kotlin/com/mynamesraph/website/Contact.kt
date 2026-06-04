@@ -20,8 +20,10 @@ import com.mynamesraph.website.widgets.AnimatedText
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
+@Preview
 fun Contact() {
 
     var animationProgress by remember { mutableStateOf(0) }

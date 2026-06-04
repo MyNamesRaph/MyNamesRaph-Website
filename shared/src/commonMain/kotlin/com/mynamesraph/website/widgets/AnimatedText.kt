@@ -26,6 +26,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import de.cketti.codepoints.CodePoints
@@ -33,8 +36,9 @@ import de.cketti.codepoints.codePointAt
 import de.cketti.codepoints.codePointCount
 
 @Composable
+@Preview
 fun AnimatedText(
-    text: String,
+    text: String = "Animated Text",
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
     typingDelayInMs: Long = 50L,
@@ -53,7 +57,7 @@ fun AnimatedText(
     minLines: Int = 1,
     onTextLayout: ((TextLayoutResult) -> Unit)? = null,
     style: TextStyle = LocalTextStyle.current,
-    onAnimationComplete: () -> Unit,
+    onAnimationComplete: () -> Unit = {},
 ) {
 
     var completed = false

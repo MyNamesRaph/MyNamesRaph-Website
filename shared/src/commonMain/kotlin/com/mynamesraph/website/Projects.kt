@@ -4,7 +4,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +22,7 @@ import com.mynamesraph.website.widgets.NavItem
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.tooling.preview.Preview
 import com.mynamesraph.website.data.ModrinthSearch
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -29,9 +32,10 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
+@Preview
 @Composable
 fun Projects() {
-    Column {
+    Column (Modifier.fillMaxSize().safeContentPadding()){
         var showNavbar by remember { mutableStateOf(false) }
         AnimatedText(
             text = """
@@ -51,6 +55,7 @@ Most projects are open-source and available on my [GitHub]!
         )
 
         AnimatedVisibility(showNavbar, enter = EnterTransition.None, exit = ExitTransition.None) {
+
             var nav by remember { mutableStateOf(0) }
             val projectTypes = listOf(
                 NavItem("[Games]") {nav = 1},
@@ -58,22 +63,24 @@ Most projects are open-source and available on my [GitHub]!
                 NavItem("[Web/Mobile]") {nav = 3},
                 NavItem("[Other]") {nav = 4}
             )
-            NavBar(projectTypes, typingDelayInMs = 1) {}
 
-            AnimatedVisibility(nav == 1, enter = EnterTransition.None, exit = ExitTransition.None) {
-                Games()
-            }
-            AnimatedVisibility(nav == 2, enter = EnterTransition.None, exit = ExitTransition.None) {
-                Mods()
-            }
-            AnimatedVisibility(nav == 3, enter = EnterTransition.None, exit = ExitTransition.None) {
-                Web()
-            }
-            AnimatedVisibility(nav == 4, enter = EnterTransition.None, exit = ExitTransition.None) {
-                Other()
+            Column(Modifier.fillMaxSize().safeContentPadding()) {
+                NavBar(projectTypes, typingDelayInMs = 1) {}
+
+                AnimatedVisibility(nav == 1, enter = EnterTransition.None, exit = ExitTransition.None) {
+                    Games()
+                }
+                AnimatedVisibility(nav == 2, enter = EnterTransition.None, exit = ExitTransition.None) {
+                    Mods()
+                }
+                AnimatedVisibility(nav == 3, enter = EnterTransition.None, exit = ExitTransition.None) {
+                    Web()
+                }
+                AnimatedVisibility(nav == 4, enter = EnterTransition.None, exit = ExitTransition.None) {
+                    Other()
+                }
             }
         }
-
     }
 }
 
@@ -81,8 +88,7 @@ Most projects are open-source and available on my [GitHub]!
 fun Games() {
     val uriHandler = LocalUriHandler.current
 
-    Column {
-        Text("", fontSize = 25.sp)
+    Column(Modifier.fillMaxSize().safeContentPadding()) {
         Text("", fontSize = 25.sp)
 
         var gameType by remember { mutableStateOf(0) }
@@ -91,34 +97,38 @@ fun Games() {
             NavItem("[Godot]") { gameType = 2},
             NavItem("[Other]") { gameType = 3}
         )
+
         NavBar(projectTypes, typingDelayInMs = 1) {}
 
         // UNITY
         AnimatedVisibility(gameType == 1, enter = EnterTransition.None, exit = ExitTransition.None) {
 
-            AnimatedText(
-                text = """
-More Unity Projects are available in the [Projects>Mods/UGC] section, Unity tooling is also available in the [Projects>Other] section.
-""",
-                color = MaterialTheme.colorScheme.primaryContainer,
-                modifier = Modifier.padding(start = 10.dp),
-                fontSize = 25.sp,
-                lineHeight = 25.sp,
-                onAnimationComplete = {},
-                typingDelayInMs = 1L
-            )
+            Column(Modifier.fillMaxSize().safeContentPadding()) {
+                AnimatedText(
+                    text = """
+More Unity Projects are available in the [Projects>Mods/UGC] section, Unity tooling is also
+available in the [Projects>Other] section.""",
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier.padding(start = 10.dp),
+                    fontSize = 25.sp,
+                    lineHeight = 25.sp,
+                    onAnimationComplete = {},
+                    typingDelayInMs = 1L
+                )
 
 
-            var game by remember { mutableStateOf(0) }
-            val games = listOf(
-                NavItem("[Alteria (Source-Only)]") {uriHandler.openUri("https://github.com/MyNamesRaph/Alteria")},
-                NavItem("[Send-Box (Source-Only)]") {uriHandler.openUri("https://github.com/MyNamesRaph/Send-Box")},
-                NavItem("[SteamVRShooter (Windows Only)]") {uriHandler.openUri("https://github.com/MyNamesRaph/SteamVRShooter/releases/tag/Release")},
-                NavItem("[OpenXrBootlegCraft (Meta Quest Only)]") {uriHandler.openUri("https://github.com/ThisOrgHasADumbName/OpenXrBootlegCraft/releases/tag/1.0.1")},
-                NavItem("[Go! Monster Pocket | Augmented Reality Demo (Android Only)]") {uriHandler.openUri("https://github.com/MyNamesRaph/GoMonsterPocket/releases/tag/Release")}
-            )
+                var game by remember { mutableStateOf(0) }
+                val games = listOf(
+                    NavItem("[Alteria (Source-Only)]") {uriHandler.openUri("https://github.com/MyNamesRaph/Alteria")},
+                    NavItem("[Send-Box (Source-Only)]") {uriHandler.openUri("https://github.com/MyNamesRaph/Send-Box")},
+                    NavItem("[SteamVRShooter (Windows Only)]") {uriHandler.openUri("https://github.com/MyNamesRaph/SteamVRShooter/releases/tag/Release")},
+                    NavItem("[OpenXrBootlegCraft (Meta Quest Only)]") {uriHandler.openUri("https://github.com/ThisOrgHasADumbName/OpenXrBootlegCraft/releases/tag/1.0.1")},
+                    NavItem("[Go! Monster Pocket | Augmented Reality Demo (Android Only)]") {uriHandler.openUri("https://github.com/MyNamesRaph/GoMonsterPocket/releases/tag/Release")}
+                )
 
-            VerticalList(games)
+                VerticalList(games)
+
+            }
 
         }
         // GODOT
@@ -138,12 +148,12 @@ More Unity Projects are available in the [Projects>Mods/UGC] section, Unity tool
             VerticalList(games)
         }
     }
+
 }
 
 @Composable
 fun VerticalList(items: List<NavItem>) {
-    Column {
-        Text("", fontSize = 25.sp)
+    Column(Modifier.fillMaxSize().safeContentPadding()) {
         Text("", fontSize = 25.sp)
 
         var game by remember { mutableStateOf(0) }
@@ -160,7 +170,7 @@ fun Mods() {
     }
     val uriHandler = LocalUriHandler.current
 
-    Column {
+    Column(Modifier.fillMaxSize().safeContentPadding()) {
         Text("", fontSize = 25.sp)
         Text("", fontSize = 25.sp)
 
@@ -216,18 +226,19 @@ fun Mods() {
         }
         //Halo
         AnimatedVisibility(gameType == 4, enter = EnterTransition.None, exit = ExitTransition.None) {
-            AnimatedText(
-                text = """
+            Column(Modifier.fillMaxSize().safeContentPadding()) {
+                AnimatedText(
+                    text = """
 All Halo:Reach maps and custom gametypes are available on Halo:MCC's file share under MyNamesRaph.
-Halo 1 mods are currently in the works and will be listed here when ready.
-""",
-                color = MaterialTheme.colorScheme.primaryContainer,
-                modifier = Modifier.padding(start = 10.dp),
-                fontSize = 25.sp,
-                lineHeight = 25.sp,
-                onAnimationComplete = {},
-                typingDelayInMs = 1L
-            )
+Halo 1 mods are currently in the works and will be listed here when ready.""",
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier.padding(start = 10.dp),
+                    fontSize = 25.sp,
+                    lineHeight = 25.sp,
+                    onAnimationComplete = {},
+                    typingDelayInMs = 1L
+                )
+            }
         }
     }
 }
@@ -241,8 +252,7 @@ fun Web() {
     }
     val uriHandler = LocalUriHandler.current
 
-    Column {
-        Text("", fontSize = 25.sp)
+    Column(Modifier.fillMaxSize().safeContentPadding()) {
         Text("", fontSize = 25.sp)
 
         val apps = listOf(
@@ -269,8 +279,7 @@ fun Other() {
     }
     val uriHandler = LocalUriHandler.current
 
-    Column {
-        Text("", fontSize = 25.sp)
+    Column(Modifier.fillMaxSize().safeContentPadding()) {
         Text("", fontSize = 25.sp)
 
         val apps = listOf(

@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.graphics.withSaveLayer
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlin.random.Random
@@ -33,12 +34,13 @@ import kotlin.random.Random
 // Adapted from https://www.sinasamaki.com/creating-a-crt-screen-effect-in-jetpack-compose/
 
 @Composable
+@Preview
 fun CRTBox(
     modifier: Modifier = Modifier,
     flickerDelay: Int = 32,
     xSize: Float = 10f,
     ySize: Float = 10f,
-    content: @Composable () -> Unit,
+    content: @Composable () -> Unit = {},
 ) {
     val graphicsLayer = rememberGraphicsLayer()
 
