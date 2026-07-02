@@ -283,6 +283,7 @@ fun Other() {
         Text("", fontSize = 25.sp)
 
         val apps = listOf(
+            NavItem("[SimpleMCServerManager]") {uriHandler.openUri("https://github.com/MyNamesRaph/SimpleMCServerManager")},
             NavItem("[Unity Krita Exporter Windows]") {uriHandler.openUri("https://github.com/MyNamesRaph/unity_krita_exporter_windows")},
             NavItem("[C++ CHIP-8 Emulator (Abandoned/WIP)]") {uriHandler.openUri("https://github.com/MyNamesRaph/CHIP-8")},
         )
